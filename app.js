@@ -166,14 +166,14 @@ function BUILD_seguridad(){const s=D.seguridad;
   return sect('Indicadores clave','Seguridad Ciudadana')+
   `<div class="kpis">
     ${kpi('Tasa de criminalidad 2024','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>',fmt1(s.tasa.valor.at(-1)),trHtml(s.tasa.valor,true)+' · por 1.000 hab.',C.cyan)}
-    ${kpi('Infracciones penales 2024','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M6 7h12M6 7 3 13a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></svg>',fmt(s.delitos.total.at(-1)),trHtml(s.delitos.total,true),C.violet)}
+    ${kpi('Infracciones penales '+s.delitos.years.at(-1),'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M6 7h12M6 7 3 13a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></svg>',fmt(s.delitos.total.at(-1)),trHtml(s.delitos.total,true),C.violet)}
     ${kpi('Serie histórica','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>',s.tasa.years[0]+'–'+s.tasa.years.at(-1),s.tasa.years.length+' años de seguimiento',C.blue)}
     ${kpi('Mínimo histórico','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 9l3 4 3-2 5 6"/><path d="M18 17h-3M18 17v-3"/></svg>',fmt1(Math.min(...s.tasa.valor)),'tasa más baja (año 2020)',C.green)}
   </div>`+
   sect('Evolución de la seguridad','Ministerio del Interior')+
   `<div class="charts">
     ${card('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg> Tasa de criminalidad','Infracciones penales por 1.000 habitantes · 2017–2024','sTasa','wide')}
-    ${card('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M6 7h12M6 7 3 13a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></svg> Infracciones penales totales','Balance anual de criminalidad · 2017–2024','sDel')}
+    ${card('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M6 7h12M6 7 3 13a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></svg> Infracciones penales totales','Balance anual de criminalidad · 2017–2025','sDel')}
   </div>
   <p class="src">Fuente: Portal Estadístico de Criminalidad del Ministerio del Interior. Tasa por cada 1.000 habitantes.</p>`;
 }
@@ -237,7 +237,7 @@ function BUILD_empleo(){const e=D.empleo;
   </div>`+
   sect('Mercado de trabajo','Seguridad Social · SEPE/IECA')+
   `<div class="charts">
-    ${card('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg> Afiliación a la Seguridad Social','Trabajadores afiliados en Marbella (dic.) · 2019–2023','eAfi')}
+    ${card('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg> Afiliación a la Seguridad Social','Trabajadores afiliados en Marbella (dic.) · 2019–2025','eAfi')}
     ${card('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 9l3 4 3-2 5 6"/><path d="M18 17h-3M18 17v-3"/></svg> Tasa de paro registrado','Evolución del desempleo · '+e.paro.years[0]+'–'+e.paro.years.at(-1),'ePar')}
   </div>
   <p class="src">Fuente: Tesorería General de la Seguridad Social e IECA. Afiliación media a diciembre de cada año.</p>`;

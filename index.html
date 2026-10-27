@@ -184,5 +184,53 @@ h1,h2,h3,h4,.kpi .kv,.ocard .ostat b{font-family:'Montserrat',system-ui,sans-ser
 <script src="chart.min.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<style>.fuente-graf{font-size:11px;opacity:.75;margin:8px 2px 0;line-height:1.4}.fuente-graf a{color:inherit;text-decoration:underline}</style>
+<script>
+const CAJA_GRAFICA = ".card";
+const FUENTES_GRAFICAS = {
+  "rVia": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "tVia": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "tPern": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "rRec": [["Centro Ambiental Costa del Sol · datos de la Delegación de Limpieza y Residuos", null]],
+  "rePct": [["Centro Ambiental Costa del Sol · datos de la Delegación de Limpieza y Residuos", null]],
+  "reUrb": [["Centro Ambiental Costa del Sol · datos de la Delegación de Limpieza y Residuos", null]],
+  "rDep": [["Delegación de Deportes del Ayuntamiento de Marbella", null]],
+  "dEv": [["Delegación de Deportes del Ayuntamiento de Marbella", null]],
+  "dPart": [["Delegación de Deportes del Ayuntamiento de Marbella", null]],
+  "dImp": [["Delegación de Deportes del Ayuntamiento de Marbella", null]],
+  "rSeg": [["Ministerio del Interior · Balance de Criminalidad (Portal Estadístico de Criminalidad)", "https://estadisticasdecriminalidad.ses.mir.es/"]],
+  "sTasa": [["Ministerio del Interior · Balance de Criminalidad (Portal Estadístico de Criminalidad)", "https://estadisticasdecriminalidad.ses.mir.es/"]],
+  "sDel": [["Ministerio del Interior · Balance de Criminalidad (Portal Estadístico de Criminalidad)", "https://estadisticasdecriminalidad.ses.mir.es/"]],
+  "tSat": [["Delegación de Turismo del Ayuntamiento de Marbella", null]],
+  "tRRSS": [["Delegación de Turismo del Ayuntamiento de Marbella", null]],
+  "tOIT": [["Delegación de Turismo del Ayuntamiento de Marbella", null]],
+  "tPlz": [["Junta de Andalucía · Registro de Turismo de Andalucía", "https://www.juntadeandalucia.es/datosabiertos/portal/catalogo-datos/turismo"], ["Delegación de Turismo del Ayuntamiento de Marbella", null]],
+  "mTar": [["Delegación de Movilidad del Ayuntamiento de Marbella", null]],
+  "mFlota": [["Delegación de Movilidad del Ayuntamiento de Marbella", null]],
+  "mCO2": [["Delegación de Movilidad del Ayuntamiento de Marbella", null]],
+  "maPlu": [["Red Hidrosur · Junta de Andalucía (embalse de La Concepción)", "https://www.redhidrosurmedioambiente.es/"]],
+  "eAfi": [["Seguridad Social · afiliados por municipio y CNAE, diciembre (fichero MUNCNAE)", "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas"]],
+  "ePar": [["Cuadro de indicadores DTI · Delegación de Empleo (serie cerrada en 2020)", null]],
+  "cPat": [["Delegación de Cultura y Enseñanza del Ayuntamiento de Marbella", null]]
+};
+// ─── FUENTE BAJO CADA GRÁFICA ───────────────────────────────────────────────
+// Añade «Fuente: …» con enlace debajo de las gráficas que no la llevan ya.
+(function () {
+  const pon = () => {
+    for (const [id, fuentes] of Object.entries(FUENTES_GRAFICAS)) {
+      const c = document.getElementById(id);
+      if (!c) continue;
+      const caja = c.closest(CAJA_GRAFICA) || c.parentElement;
+      if (!caja || caja.querySelector('.fuente-graf') || /Fuente/i.test(caja.textContent || '')) continue;
+      const p = document.createElement('p');
+      p.className = 'fuente-graf';
+      p.innerHTML = 'Fuente: ' + fuentes.map(([t, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : t).join(' · ');
+      caja.appendChild(p);
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pon); else pon();
+  setTimeout(pon, 4000);
+})();
+</script>
 </body>
 </html>
