@@ -2,7 +2,7 @@
 
 Cuadro de mando web con el histórico de indicadores de las delegaciones del Ayuntamiento de Marbella, presentado con estética de *smart city* para el Ente Gestor del DTI.
 
-**En vivo:** https://ammaconsulting.github.io/dashboard-dti-marbella/
+**En vivo:** https://josehino.github.io/dashboard-dti-marbella/
 
 ## Áreas incluidas
 
